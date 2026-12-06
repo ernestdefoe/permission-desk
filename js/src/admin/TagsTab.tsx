@@ -1,6 +1,7 @@
 import app from 'flarum/admin/app';
 import Component from 'flarum/common/Component';
 import Button from 'flarum/common/components/Button';
+import Select from 'flarum/common/components/Select';
 import Icon from 'flarum/common/components/Icon';
 import extractText from 'flarum/common/utils/extractText';
 import type Mithril from 'mithril';
@@ -400,25 +401,23 @@ export default class TagsTab extends Component<{ ui: TagsUi; openTag: (id: strin
     const whats: What[] = ['viewForum', 'startDiscussion', 'discussion.reply', 'post', 'moderate', 'all'];
     return (
       <div className="PermissionDesk-bulkRow">
-        <select
-          className="FormControl"
+        <Select
+          wrapperAttrs={{ className: 'PermissionDesk-bulkAction' }}
           aria-label={extractText(t('tags.action'))}
           value={ui.action}
-          onchange={(e: Event) => (ui.action = (e.target as HTMLSelectElement).value as any)}
-        >
-          <option value="allow">{t('tags.allow', { group: groupName(ui.group) })}</option>
-          <option value="remove">{t('tags.remove', { group: groupName(ui.group) })}</option>
-        </select>
-        <select
-          className="FormControl"
+          options={{
+            allow: extractText(t('tags.allow', { group: groupName(ui.group) })),
+            remove: extractText(t('tags.remove', { group: groupName(ui.group) })),
+          }}
+          onchange={(value: 'allow' | 'remove') => (ui.action = value)}
+        />
+        <Select
+          wrapperAttrs={{ className: 'PermissionDesk-bulkWhat' }}
           aria-label={extractText(t('tags.what'))}
           value={ui.what}
-          onchange={(e: Event) => (ui.what = (e.target as HTMLSelectElement).value as What)}
-        >
-          {whats.map((w) => (
-            <option value={w}>{t('tags.what_' + w.replace('.', '_'))}</option>
-          ))}
-        </select>
+          options={Object.fromEntries(whats.map((w) => [w, extractText(t('tags.what_' + w.replace('.', '_')))]))}
+          onchange={(value: What) => (ui.what = value)}
+        />
         <Button className="Button Button--primary" onclick={() => this.apply(restricted)}>
           {t('tags.apply', { count: restricted.length })}
         </Button>

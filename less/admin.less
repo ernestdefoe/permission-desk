@@ -556,6 +556,10 @@ html:not(#x-hi) .PermissionDesk-tab {
     flex-basis: 100%;
     margin: 0;
   }
+  // Core's Select: its wrapper carries the caret.
+  .Select {
+    max-width: 100%;
+  }
   select.FormControl {
     width: auto;
     max-width: 100%;
@@ -1424,8 +1428,11 @@ html:not(#x-hi) .PermissionDesk-tagTable .Button--link {
     padding: 6px 5px;
   }
   .PermissionDesk-bulkRow .Button,
-  .PermissionDesk-bulkRow select.FormControl {
+  .PermissionDesk-bulkRow .Select {
     flex: 1 1 auto;
+  }
+  .PermissionDesk-bulkRow .Select select.FormControl {
+    width: 100%;
   }
 }
 
