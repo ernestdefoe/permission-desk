@@ -311,6 +311,7 @@ class PermissionDeskTest extends TestCase
         // Another admin's check holds the lock: this one waits, then gives up rather than racing it.
         $lock = $container->make('cache.store')->getStore()->lock('permission-desk.check', 30);
         $this->assertTrue($lock->get());
+
         try {
             $this->expectException(\Illuminate\Contracts\Cache\LockTimeoutException::class);
             $container->make(\ErnestDefoe\PermissionDesk\Watcher::class)->check();
