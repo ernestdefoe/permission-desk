@@ -124,8 +124,9 @@ ernestdefoe-permission-desk:
       what_startDiscussion: start discussions
       what_discussion_reply: reply
       what_post: view, start and reply
-      what_moderate: "everyday moderation (risky ones only when taking away)"
-      what_all: "everything (risky ones only when taking away)"
+      what_moderate: everyday moderation
+      what_all: everything
+      risky_note: "Risky moderation, like deleting forever, is only ever taken away in bulk, never granted."
       apply: "Stage for {count, plural, one {# tag} other {# tags}}"
       copy_from: Copy every permission from
       copy_to: "Copy to {count, plural, one {# tag} other {# tags}}"

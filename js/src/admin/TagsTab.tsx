@@ -387,6 +387,9 @@ export default class TagsTab extends Component<{ ui: TagsUi; openTag: (id: strin
             </Button>
           ) : null}
         </div>
+        {ui.action === 'allow' && (ui.what === 'moderate' || ui.what === 'all') ? (
+          <p className="PermissionDesk-muted">{t('tags.risky_note')}</p>
+        ) : null}
         {ui.action === 'remove' && ui.group !== GUEST ? <p className="PermissionDesk-muted">{t('tags.remove_note')}</p> : null}
       </div>
     );

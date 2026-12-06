@@ -1270,6 +1270,21 @@ html:not(#x-hi) .PermissionDesk-tagTable .Button--link {
     min-height: 36px;
   }
 }
+// The panel is tinted much like its controls, so every control in it gets an edge (dark mode
+// especially, where they all but vanish).
+.PermissionDesk-bulk {
+  select.FormControl,
+  .PermissionDesk-pickerBtn {
+    border-color: var(--pd-line);
+
+    &:focus {
+      border-color: var(--primary-color);
+    }
+  }
+  .Button:not(.Button--primary):not(.Button--link) {
+    box-shadow: inset 0 0 0 1px var(--pd-line);
+  }
+}
 .PermissionDesk-bulkHead b {
   color: var(--pd-text);
 }
