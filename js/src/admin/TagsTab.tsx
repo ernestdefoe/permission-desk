@@ -225,7 +225,7 @@ export default class TagsTab extends Component<{ ui: TagsUi; openTag: (id: strin
     const changed = Object.keys(desk.staged).some((k) => k.startsWith(`tag${i.id}.`));
 
     return (
-      <tr className={(changed ? 'is-changed' : '') + (ui.selected[i.id] ? ' is-selected' : '')}>
+      <tr className={(changed ? 'is-changed' : '') + (ui.selected[i.id] ? ' is-selected' : '')} data-pd-key={'tag:' + i.id}>
         <td className="PermissionDesk-pick">
           <input
             type="checkbox"

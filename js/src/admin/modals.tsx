@@ -66,6 +66,7 @@ export class ReviewModal extends FormModal<ReviewAttrs> {
           <p className="PermissionDesk-note PermissionDesk-note--warn">{t('review.skipped', { what: ctx.skipped.map(labelFor).join(', ') })}</p>
         ) : null}
         {this.error ? <p className="PermissionDesk-note PermissionDesk-note--red">{this.error}</p> : null}
+        <p className="PermissionDesk-muted PermissionDesk-reviewHelp">{t('review.jump_help')}</p>
         {[...byGroup.keys()].sort((a, b) => a - b).map((group) => this.groupList(group, byGroup.get(group)!))}
         <div className="Form-group">
           <label for="pd-note">{t('review.note')}</label>
@@ -127,7 +128,7 @@ export class ReviewModal extends FormModal<ReviewAttrs> {
     return (
       <li>
         <span className={'PermissionDesk-op PermissionDesk-op--' + (d.op === '+' ? 'add' : 'remove')}>{d.op === '+' ? '+' : '−'}</span>
-        <span>{t(d.op === '+' ? 'review.can' : 'review.cannot', { what: <b>{labelFor(d.key)}</b> })}</span>
+        {this.jumpButton(group, items)}
         {items.length > 1 ? tagsDetail(items) : <span className="PermissionDesk-chip">{tagName(splitKey(d.key).tag)}</span>}
         {flags.map((f) => (
           <span className={'PermissionDesk-flag PermissionDesk-flag--' + f[0]}>
@@ -136,6 +137,32 @@ export class ReviewModal extends FormModal<ReviewAttrs> {
         ))}
         {missing.length ? <span className="PermissionDesk-why">{t('review.needs', { what: missing.join(', ') })}</span> : null}
       </li>
+    );
+  }
+
+  /**
+   * The change itself, as a button: closes the review (the changes stay staged, Review & save
+   * reopens it) and shows that permission where it is changed, highlighted.
+   */
+  jumpButton(group: number, items: ReturnType<typeof desk.diff>) {
+    const d = items[0];
+    const what = labelFor(d.key);
+    return (
+      <button
+        type="button"
+        className="PermissionDesk-reviewJump"
+        aria-label={extractText(t(items.length > 1 ? 'review.show_tags' : 'review.show', { what, group: groupName(group), count: items.length }))}
+        onclick={() => {
+          this.hide();
+          desk.jump?.(
+            items.map((x) => x.key),
+            group
+          );
+        }}
+      >
+        {t(d.op === '+' ? 'review.can' : 'review.cannot', { what: <b>{what}</b> })}
+        <Icon name="fas fa-arrow-right" className="PermissionDesk-reviewJumpIcon" />
+      </button>
     );
   }
 

@@ -1413,3 +1413,55 @@ html:not(#x-hi) .PermissionDesk-tagTable .Button--link {
     flex: 1 1 auto;
   }
 }
+
+// A change in the review is a button that shows it on the page (huoxin, edonline d/280).
+.PermissionDesk-reviewJump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--pd-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--control-bg);
+    text-decoration: underline;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
+  }
+}
+.PermissionDesk-reviewJumpIcon {
+  font-size: 11px;
+  color: var(--pd-muted);
+}
+.PermissionDesk-reviewHelp {
+  margin: 0 0 10px;
+  font-size: 12px;
+}
+// Where a jump from the review lands: clear of the fixed header and the save bar, briefly highlighted.
+[data-pd-key] {
+  scroll-margin-top: 90px;
+  scroll-margin-bottom: 100px;
+}
+.PermissionDesk-row.is-flash,
+tr.is-flash > td {
+  animation: pd-flash 2.4s ease-out;
+}
+@keyframes pd-flash {
+  0%,
+  40% {
+    background-color: ~"color-mix(in srgb, var(--primary-color) 22%, transparent)";
+  }
+  100% {
+    background-color: transparent;
+  }
+}

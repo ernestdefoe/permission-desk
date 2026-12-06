@@ -262,7 +262,7 @@ export default class GroupsTab extends Component<GroupsTabAttrs> {
     const viaText = rs.via ? t(rs.st === 'on' ? 'also_via' : 'via', { group: groupName(rs.via) }) : rs.st === 'lock' ? t('admins_always') : null;
 
     return [
-      <div className={'PermissionDesk-row' + (changed ? ' is-changed' : '')}>
+      <div className={'PermissionDesk-row' + (changed ? ' is-changed' : '')} data-pd-key={key}>
         <span className="PermissionDesk-rowIcon" aria-hidden="true">
           <Icon name={r.icon} />
         </span>

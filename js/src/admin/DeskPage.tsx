@@ -3,8 +3,8 @@ import AdminPage from 'flarum/admin/components/AdminPage';
 import Button from 'flarum/common/components/Button';
 import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
 import type Mithril from 'mithril';
-import { GUEST, MEMBER, api, desk, presetsApi, t } from './state';
-import { tagsOn } from './rows';
+import { GUEST, MEMBER, api, desk, presetsApi, splitKey, t } from './state';
+import { collect, tagsOn } from './rows';
 import GroupsTab, { type GroupsUi } from './GroupsTab';
 import PermissionsTab, { type PermissionsUi } from './PermissionsTab';
 import MemberTab, { type MemberUi } from './MemberTab';
@@ -46,11 +46,64 @@ export default class DeskPage extends AdminPage {
     }
     if (!ui.presetsLoaded) this.reloadPresets();
     window.addEventListener('beforeunload', this.beforeUnload);
+    desk.jump = (keys, group) => this.jump(keys, group);
+  }
+
+  oncreate(vnode: Mithril.VnodeDOM<any, this>) {
+    super.oncreate(vnode);
+    this.showFocus();
+  }
+
+  onupdate(vnode: Mithril.VnodeDOM<any, this>) {
+    super.onupdate(vnode);
+    this.showFocus();
   }
 
   onremove(vnode: Mithril.VnodeDOM<any, this>) {
     super.onremove(vnode);
     window.removeEventListener('beforeunload', this.beforeUnload);
+    desk.jump = null;
+  }
+
+  /**
+   * From a line in the review: one permission opens on the Groups tab, for that group, in that
+   * tag; the same change across several tags opens the Tags tab with just those tags. Search and
+   * filters that would hide the row are cleared. A permission no extension registers any more is
+   * on the Permissions tab's "Not registered" list.
+   */
+  jump(keys: string[], group: number) {
+    const tags = keys.map((k) => splitKey(k).tag).filter((id): id is string => !!id);
+    if (keys.length > 1 && tags.length === keys.length) {
+      Object.assign(ui.tags, { group, q: '', filter: 'selected', selected: Object.fromEntries(tags.map((id) => [id, true])) });
+      desk.focus = tags.map((id) => 'tag:' + id);
+      m.route.set(app.route('permissionDesk.tab', { tab: 'tags' }));
+    } else if (collect().rows.some((r) => r.key === splitKey(keys[0]).key)) {
+      Object.assign(ui.groups, { group, scope: splitKey(keys[0]).tag || 'global', q: '', compare: false, hint: null });
+      desk.focus = [keys[0]];
+      m.route.set(app.route('permissions'));
+    } else {
+      Object.assign(ui.permissions, { q: '', filter: 'other', open: null });
+      desk.focus = [keys[0]];
+      m.route.set(app.route('permissionDesk.tab', { tab: 'permissions' }));
+    }
+    m.redraw();
+  }
+
+  /** Scroll the jumped-to rows into view (clear of the fixed header) and highlight them briefly. */
+  showFocus() {
+    if (!desk.focus) return;
+    const rows = desk.focus.map((key) => this.element.querySelector(`[data-pd-key="${CSS.escape(key)}"]`)).filter((el): el is HTMLElement => !!el);
+    if (!rows.length) return;
+    desk.focus = null;
+    // One row: the middle of the screen. Several (tags): from the first, just below the header.
+    rows[0].scrollIntoView({ block: rows.length > 1 ? 'start' : 'center' });
+    rows[0].querySelector<HTMLElement>('button, input')?.focus({ preventScroll: true });
+    rows.forEach((el) => {
+      el.classList.remove('is-flash');
+      void el.offsetWidth;
+      el.classList.add('is-flash');
+      setTimeout(() => el.classList.remove('is-flash'), 2400);
+    });
   }
 
   beforeUnload = (e: BeforeUnloadEvent) => {

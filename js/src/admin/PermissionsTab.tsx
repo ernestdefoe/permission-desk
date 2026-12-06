@@ -201,7 +201,7 @@ export default class PermissionsTab extends Component<{ ui: PermissionsUi }> {
         </h3>
         {keys.length ? (
           keys.map((key) => (
-            <div className="PermissionDesk-row">
+            <div className="PermissionDesk-row" data-pd-key={key}>
               <span className="PermissionDesk-rowIcon" aria-hidden="true">
                 ?
               </span>

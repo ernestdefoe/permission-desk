@@ -223,6 +223,9 @@ ernestdefoe-permission-desk:
       cannot: "Can no longer {what}"
       needs: "Won't take effect until they also have: {what}"
       in_tags: "in {count} tags"
+      jump_help: "Click a change to see it on the page. Your changes stay staged until you save."
+      show: "Show {what} for {group}"
+      show_tags: "Show {what} for {group} in these {count} tags"
       skipped: "Skipped because they changed again since: {what}"
       note: Note for History (optional)
       note_placeholder: e.g. Let Support Team moderate in Support

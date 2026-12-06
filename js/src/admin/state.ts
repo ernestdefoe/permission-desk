@@ -65,6 +65,10 @@ export const desk = {
   staged: {} as Record<string, Ids>,
   context: { kind: 'save' } as ReviewContext,
   historyVersion: 0,
+  /** Rows (their data-pd-key) to scroll to and highlight on the next redraw of the page. */
+  focus: null as string[] | null,
+  /** Set by the page: show these changes where they are made (from the review). */
+  jump: null as ((keys: string[], group: number) => void) | null,
 
   /** What is saved now (core's own app.data.permissions, kept current after every save). */
   base(key: string): Ids {
