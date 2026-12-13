@@ -79,11 +79,11 @@ All optional.
 
 ```sh
 composer require ernestdefoe/permission-desk
-php flarum migrate
+php flarum extension:enable ernestdefoe-permission-desk
 php flarum cache:clear
 ```
 
-Then enable it in the admin. The Permissions page opens Permission Desk. Run Flarum's scheduler
+Enabling runs its migrations; you can also enable it in the admin panel instead of with the command. The Permissions page opens Permission Desk. Run Flarum's scheduler
 (`php flarum schedule:run` every minute from cron) so changes made outside Permission Desk are logged nightly; History
 also checks whenever it's opened and before every save.
 
