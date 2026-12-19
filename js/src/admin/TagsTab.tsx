@@ -250,7 +250,7 @@ export default class TagsTab extends Component<{ ui: TagsUi; openTag: (id: strin
     const parentHidden = !!parentItem?.restricted && allowed(g, scoped('viewForum', i.id)) && !allowed(g, scoped('viewForum', parentItem.id));
     return (
       <td>
-        <span className="PermissionDesk-tagName" style={{ paddingLeft: (tree ? i.depth * 20 : 0) + 'px' }}>
+        <span className="PermissionDesk-tagName" style={{ paddingInlineStart: (tree ? i.depth * 20 : 0) + 'px' }}>
           {tree && parent ? (
             <button
               className="PermissionDesk-caret"

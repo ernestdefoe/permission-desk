@@ -171,7 +171,7 @@ export default class TagPicker extends Component<TagPickerAttrs> {
         role="option"
         aria-selected={o.id === a.value ? 'true' : 'false'}
         className={(i === this.active ? 'is-active' : '') + (o.id === a.value ? ' is-current' : '')}
-        style={{ paddingLeft: 10 + o.depth * 16 + 'px' }}
+        style={{ paddingInlineStart: 10 + o.depth * 16 + 'px' }}
         onmousedown={(e: MouseEvent) => e.preventDefault()}
         onclick={() => this.pick(o.id)}
       >
